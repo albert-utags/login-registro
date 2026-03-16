@@ -1,0 +1,7 @@
+{
+  "name": "login-registro",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

@@ -1,0 +1,160 @@
+<ion-header [translucent]="true">
+  <ion-toolbar color="primary">
+    <ion-title>Mi App</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" class="ion-padding">
+
+  <!-- Selector de pestaña: Login / Registro -->
+  <ion-segment [(ngModel)]="vistaActual" color="primary">
+    <ion-segment-button value="login">
+      <ion-label>Iniciar Sesión</ion-label>
+    </ion-segment-button>
+    <ion-segment-button value="registro">
+      <ion-label>Registrarse</ion-label>
+    </ion-segment-button>
+  </ion-segment>
+
+  <!-- ======================== PESTAÑA LOGIN ======================== -->
+  <div *ngIf="vistaActual === 'login'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Iniciar Sesión</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+
+        <ion-item>
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input
+            type="email"
+            [(ngModel)]="loginEmail"
+            placeholder="correo@ejemplo.com">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input
+            type="password"
+            [(ngModel)]="loginPassword"
+            placeholder="••••••••">
+          </ion-input>
+        </ion-item>
+
+        <ion-item lines="none" class="ion-margin-top">
+          <ion-label>Recordarme</ion-label>
+          <ion-toggle [(ngModel)]="loginRecordar" slot="end"></ion-toggle>
+        </ion-item>
+
+        <!-- Vista previa de datos vinculados -->
+        <div class="preview" *ngIf="loginEmail || loginPassword">
+          <ion-note>
+            📧 Email: {{ loginEmail || '—' }}<br>
+            🔒 Password: {{ loginPassword ? '••••••••' : '—' }}<br>
+            💾 Recordar: {{ loginRecordar ? 'Sí' : 'No' }}
+          </ion-note>
+        </div>
+
+        <ion-button
+          expand="block"
+          class="ion-margin-top"
+          (click)="iniciarSesion()">
+          Entrar
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+  <!-- ======================== PESTAÑA REGISTRO ======================== -->
+  <div *ngIf="vistaActual === 'registro'">
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Crear Cuenta</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+
+        <ion-item>
+          <ion-label position="floating">Nombre</ion-label>
+          <ion-input
+            type="text"
+            [(ngModel)]="regNombre"
+            placeholder="Tu nombre">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Apellido</ion-label>
+          <ion-input
+            type="text"
+            [(ngModel)]="regApellido"
+            placeholder="Tu apellido">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Correo electrónico</ion-label>
+          <ion-input
+            type="email"
+            [(ngModel)]="regEmail"
+            placeholder="correo@ejemplo.com">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Contraseña</ion-label>
+          <ion-input
+            type="password"
+            [(ngModel)]="regPassword"
+            placeholder="••••••••">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label position="floating">Confirmar contraseña</ion-label>
+          <ion-input
+            type="password"
+            [(ngModel)]="regConfirmPassword"
+            placeholder="••••••••">
+          </ion-input>
+        </ion-item>
+
+        <ion-item>
+          <ion-label>Género</ion-label>
+          <ion-select [(ngModel)]="regGenero" placeholder="Selecciona">
+            <ion-select-option value="masculino">Masculino</ion-select-option>
+            <ion-select-option value="femenino">Femenino</ion-select-option>
+            <ion-select-option value="otro">Otro</ion-select-option>
+            <ion-select-option value="prefiero_no_decir">Prefiero no decir</ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item lines="none" class="ion-margin-top">
+          <ion-label>Acepto términos y condiciones</ion-label>
+          <ion-toggle [(ngModel)]="regAceptaTerminos" slot="end"></ion-toggle>
+        </ion-item>
+
+        <!-- Vista previa de datos vinculados -->
+        <div class="preview" *ngIf="regNombre || regEmail">
+          <ion-note>
+            👤 {{ regNombre }} {{ regApellido }}<br>
+            📧 {{ regEmail || '—' }}<br>
+            🚻 {{ regGenero || '—' }}<br>
+            ✅ Términos: {{ regAceptaTerminos ? 'Aceptados' : 'No aceptados' }}
+          </ion-note>
+        </div>
+
+        <ion-button
+          expand="block"
+          color="success"
+          class="ion-margin-top"
+          (click)="registrar()">
+          Crear Cuenta
+        </ion-button>
+
+      </ion-card-content>
+    </ion-card>
+  </div>
+
+</ion-content>
